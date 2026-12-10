@@ -305,6 +305,14 @@ resources:
         - path: Status.State
           in:
             - AVAILABLE
+    deletable:
+      when:
+        - path: Status.State
+          in:
+            - AVAILABLE
+            - FAILED
+            - INACTIVE
+            - REJECTED
     exceptions:
       terminal_codes:
         - BadRequestException
